@@ -1,0 +1,15 @@
+{
+  "name": "lautflow",
+  "version": "1.0.0",
+  "description": "LautFlow - Sistem Informasi Manajemen Usaha Kapal Berbasis Web (prototipe akademik RPL-2)",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "seed": "node server/seed-cli.js",
+    "test": "node --test --no-warnings \"server/*.test.js\""
+  }
+}

@@ -1,0 +1,22 @@
+# Dependensi
+node_modules/
+
+# Database lokal (dibuat otomatis, jangan di-commit)
+server/data/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Berkas lingkungan / rahasia
+.env
+.env.*
+
+# Sistem operasi & editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Log
+*.log
