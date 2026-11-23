@@ -1,0 +1,31 @@
+# node tools/ui-check.mjs (2026-11-23 03:54:23 UTC) - Chromium via Playwright
+LULUS  Dashboard: grafik bulanan dan 4 baris armada tampil
+LULUS  Dashboard: laba bersih di layar sama dengan hitungan API - layar="Rp 517 jt"
+LULUS  Filter kapal: ringkasan berubah ke kapal terpilih
+LULUS  Filter kapal: kapal merugi ditampilkan sebagai rugi - net=-39700000
+LULUS  Validasi klien: form kosong menampilkan pesan per kolom - 3 pesan
+LULUS  Tambah kapal: kapal muncul di daftar tanpa reload
+LULUS  Tambah kapal: toast konfirmasi tampil
+LULUS  Validasi server: kode kapal duplikat ditolak dengan pesan di kolom kode
+LULUS  Ubah kapal: nama dan status berubah di daftar
+LULUS  Hapus kapal: kapal hilang dari daftar setelah konfirmasi
+LULUS  Detail kapal: judul dan jumlah perjalanan sesuai data kapal itu
+LULUS  Detail kapal: semua baris transaksi milik kapal ini (tanpa kolom kapal lain)
+LULUS  Form transaksi: kategori menyesuaikan jenis (pemasukan)
+LULUS  Form transaksi: nominal diformat rupiah saat diketik - Rp 2.500.000
+LULUS  Tambah transaksi: pemasukan kapal bertambah tepat 2.500.000
+LULUS  Tambah transaksi: baris baru tampil di riwayat
+LULUS  Validasi klien: tanggal kembali sebelum berangkat ditolak
+LULUS  Tambah perjalanan: tampil di riwayat perjalanan kapal
+LULUS  Perjalanan: filter status hanya menampilkan perjalanan "Berlangsung"
+LULUS  Transaksi: ringkasan pengeluaran sama dengan total baris yang difilter - layar="Rp 122.000.000"
+LULUS  Hapus transaksi: total pengeluaran filter berkurang
+LULUS  Responsif 390px: halaman dashboard tanpa scroll horizontal
+LULUS  Responsif 390px: halaman kapal tanpa scroll horizontal
+LULUS  Responsif 390px: halaman detail tanpa scroll horizontal
+LULUS  Responsif 390px: halaman perjalanan tanpa scroll horizontal
+LULUS  Responsif 390px: halaman transaksi tanpa scroll horizontal
+LULUS  Responsif 768px: dashboard tanpa scroll horizontal
+LULUS  Tidak ada galat konsol / permintaan gagal selama pengujian
+
+Ringkasan: 28 lulus, 0 gagal dari 28 pemeriksaan.
