@@ -1,0 +1,14 @@
+# npm test (2026-11-23 03:54:23 UTC) - Node v22.23.5
+ok 1 - UTS-01 Dashboard menampilkan ringkasan yang cocok dengan data transaksi
+ok 2 - UTS-02..04 Tambah, edit, dan hapus kapal (hapus tidak mengganggu kapal lain)
+ok 3 - UTS-05 Detail kapal hanya berisi perjalanan dan transaksi kapal itu sendiri
+ok 4 - UTS-06..08 Tambah, edit, dan hapus perjalanan
+ok 5 - UTS-09..12 Tambah pemasukan, pengeluaran, edit, dan hapus transaksi
+ok 6 - UTS-13 Filter kapal pada ringkasan dan daftar transaksi
+ok 7 - UTS-14..16 Total pemasukan, pengeluaran, dan saldo sesuai hitungan manual
+ok 8 - UTS-17 Validasi sisi server menolak data yang salah
+ok 9 - UTS-18 Data tetap ada setelah server dimatikan dan dinyalakan ulang
+ok 10 - Tambahan: reset data demo, penghapusan perjalanan menjaga transaksi, dan keamanan berkas statis
+# tests 10
+# pass 10
+# fail 0
