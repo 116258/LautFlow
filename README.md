@@ -1,110 +1,40 @@
-# LautFlow
+# LautFlow — Prototipe Manajemen Usaha Kapal
 
-**Pengembangan Sistem Informasi Manajemen Usaha Kapal Berbasis Web**
-Tugas individu RPL-2, Politeknik Purbaya, Tahun Akademik 2026/2027.
+LautFlow adalah prototipe website akademik untuk membantu juragan mengelola armada kapal, perjalanan, dan transaksi usaha dalam satu dashboard. Seluruh data contoh adalah simulasi.
 
-> Prototipe akademik. Semua data di dalam aplikasi adalah **data demo**, bukan data usaha nyata.
-
-## Deskripsi
-
-LautFlow membantu juragan (pemilik usaha kapal) mengelola beberapa kapal dalam satu akun (*fleet management*). Tiap kapal memiliki perjalanan dan transaksi sendiri sehingga data tidak tercampur, sedangkan dashboard menampilkan ringkasan seluruh armada.
-
-## Tujuan
-
-1. Menyatukan pencatatan armada, perjalanan, dan keuangan usaha kapal dalam satu website.
-2. Menghitung pemasukan, pengeluaran, dan hasil bersih otomatis dari transaksi.
-3. Membandingkan hasil antar kapal.
-
-## Fitur (semua berfungsi dan sudah diuji)
-
-- Dashboard armada: total kapal, perjalanan, pemasukan, pengeluaran, laba bersih, grafik bulanan, perbandingan armada, perjalanan dan transaksi terbaru, filter per kapal.
-- CRUD kapal dengan validasi (nama, kode unik, jenis, kapasitas, status, tahun, catatan).
-- Detail kapal dengan riwayat perjalanan dan transaksi milik kapal itu saja.
-- CRUD perjalanan (Direncanakan, Berlangsung, Selesai), filter kapal dan status.
-- CRUD transaksi pemasukan/pengeluaran, filter kapal, jenis, dan tanggal, dengan ringkasan yang selalu cocok dengan baris yang tampil.
-- Validasi di klien dan di server; data tersimpan di SQLite; tampilan responsif.
-- Data demo (4 kapal, 16 perjalanan, 59 transaksi) yang dapat dimuat ulang.
+## Fitur yang tersedia
+- Dashboard ringkasan armada, perjalanan, pemasukan, pengeluaran, hasil bersih, dan kapal aktif.
+- CRUD kapal (tambah, lihat detail, edit, hapus).
+- CRUD perjalanan (tambah, edit, hapus) dengan tanggal, tujuan, status, dan kapal terkait.
+- CRUD transaksi (tambah, edit, hapus) untuk pemasukan/pengeluaran, kategori, nominal, tanggal, dan kapal.
+- Filter perjalanan dan transaksi berdasarkan kapal; filter transaksi berdasarkan jenis.
+- Detail kapal menampilkan ringkasan keuangan dan jumlah perjalanan.
+- Penyimpanan browser menggunakan `localStorage`; data bertahan saat halaman ditutup/dibuka kembali pada browser yang sama.
+- Tampilan responsive desktop/mobile.
 
 ## Teknologi
-
-| Bagian | Teknologi |
-|---|---|
-| Frontend | HTML, CSS, JavaScript (ES modules), tanpa framework |
-| Backend | Node.js (modul `http` bawaan), REST API JSON |
-| Database | SQLite (modul bawaan `node:sqlite`) |
-| Pengujian | `node:test` (API), Playwright (antarmuka, opsional) |
-| Version control | Git |
-
-**Catatan:** stack yang diminta adalah React + Vite dan Express. Lingkungan pengerjaan tidak bisa memasang paket npm, sehingga dipakai alternatif tanpa dependensi. Alasan dan rencana migrasi ada di `docs/desain-sistem.md`.
-
-## Struktur folder
-
-```
-LautFlow/
-├── client/              Frontend (index.html, css/, js/)
-├── server/              Backend: index.js (API), db.js, validate.js, seed.js, api.test.js
-├── tools/ui-check.mjs   Uji antarmuka otomatis + pembuat screenshot (opsional)
-├── docs/                Dokumentasi (analisis, backlog, desain, API, pengujian, Git) + bukti/
-├── screenshots/         Screenshot aplikasi
-├── package.json
-└── README.md
-```
+HTML, CSS, JavaScript vanilla, dan browser `localStorage`. Versi ini **belum memakai server backend, REST API, atau database SQLite**. Data tersimpan pada perangkat/browser lokal dan tidak sinkron antarperangkat.
 
 ## Cara menjalankan (Windows)
+1. Ekstrak folder `LautFlow`.
+2. Buka `index.html` menggunakan Chrome atau Edge. Tidak perlu instalasi dependency.
+3. Navigasi sidebar untuk Dashboard, Data Kapal, Perjalanan, dan Transaksi.
+4. Gunakan tombol tambah, edit, detail, dan hapus untuk mengelola data.
 
-Prasyarat: **Node.js 22.13 atau lebih baru** (cek dengan `node -v`; unduh dari nodejs.org jika lebih lama). Tidak perlu `npm install`.
+## Data demo
+Data demo dimuat saat storage LautFlow belum pernah diisi. Kapal, trip, dan transaksi merupakan data dummy. Tombol hapus kapal menghapus perjalanan dan transaksi terkait agar data tidak menjadi orphan.
 
-```powershell
-cd LautFlow
-npm start
-```
 
-Buka **http://localhost:3000**. Hentikan dengan `Ctrl+C`.
+## Struktur folder
+- `index.html` — struktur halaman dan form modal.
+- `style.css` — styling dan responsive layout.
+- `app.js` — logika CRUD, kalkulasi, filter, dan localStorage.
+- `docs/` — kebutuhan, backlog, rancangan, pengujian, dan catatan kontribusi.
+- `screenshots/` — bukti screenshot aplikasi.
 
-- Frontend dan backend berjalan dalam satu perintah (server menyajikan folder `client/`).
-- Database dibuat otomatis di `server/data/lautflow.db` pada start pertama, lalu diisi data demo.
-- Port lain: `$env:PORT=3001; npm start`.
-
-### Data demo
-
-- Dari aplikasi: klik **Muat ulang data demo** di sidebar (semua data diganti data demo).
-- Dari terminal: `npm run seed`.
-- Mulai dari nol: hentikan server, hapus folder `server/data/`, jalankan `npm start`.
-
-## Endpoint API (ringkas)
-
-`GET /api/meta`, `GET /api/summary?ship_id=`, `POST /api/demo/reset`
-`GET|POST /api/ships`, `GET|PUT|DELETE /api/ships/:id`
-`GET|POST /api/trips`, `GET|PUT|DELETE /api/trips/:id`
-`GET|POST /api/transactions`, `GET|PUT|DELETE /api/transactions/:id`
-
-Detail lengkap: [`docs/api.md`](docs/api.md).
-
-## Pengujian
-
-```powershell
-npm test                      # uji API otomatis (10 uji)
-node tools/ui-check.mjs       # uji antarmuka (butuh Playwright dan Chrome, opsional)
-```
-
-Hasil dan tabel pengujian: [`docs/testing.md`](docs/testing.md).
-
-## Status fitur
-
-| Fitur | Status |
-|---|---|
-| Dashboard, kapal, detail kapal, perjalanan, transaksi, filter, ringkasan keuangan | Selesai dan diuji |
-| Data demo dan reset | Selesai dan diuji |
-| Login, multi-role, ekspor PDF/Excel | Belum (di luar MVP) |
-
-## Batasan
-
-- Satu akun juragan tanpa login; tidak untuk dipakai multi-pengguna.
-- Nominal dalam rupiah bulat; tanpa mata uang lain.
-- Belum diuji di Windows pengguna, peramban selain Chromium, dan oleh pengguna sungguhan.
-- `node:sqlite` masih berstatus eksperimental di Node.js 22 (muncul peringatan di terminal; tidak memengaruhi fungsi).
-- Bukan sistem resmi usaha kapal mana pun.
-
-## Dokumentasi
-
-[`docs/analisis-kebutuhan.md`](docs/analisis-kebutuhan.md), [`docs/product-backlog.md`](docs/product-backlog.md), [`docs/desain-sistem.md`](docs/desain-sistem.md), [`docs/api.md`](docs/api.md), [`docs/testing.md`](docs/testing.md), [`docs/git-workflow.md`](docs/git-workflow.md)
+## Batasan dan rencana teknis
+- Prototipe akademik, belum untuk transaksi bisnis nyata.
+- Belum ada autentikasi, backend, REST API, SQLite, kontrol akses, atau deployment online.
+- Semua angka berasal dari transaksi simulasi dan hasil agregasi browser.
+- Penyimpanan localStorage terbatas pada browser/perangkat yang sama; jangan hapus storage browser jika ingin mempertahankan data.
+- Lanjutannya adalah migrasi ke frontend/backend/database terpisah, validasi API, autentikasi, dan pengujian otomatis.

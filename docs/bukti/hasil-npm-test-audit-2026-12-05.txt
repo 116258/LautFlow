@@ -1,0 +1,78 @@
+Audit teknis LautFlow - 5 Desember 2026
+Node: v22.16.0
+Perintah: npm test
+
+
+> lautflow@1.0.0 test
+> node --test --no-warnings "server/*.test.js"
+
+TAP version 13
+# Subtest: UTS-01 Dashboard menampilkan ringkasan yang cocok dengan data transaksi
+ok 1 - UTS-01 Dashboard menampilkan ringkasan yang cocok dengan data transaksi
+  ---
+  duration_ms: 35.583416
+  type: 'test'
+  ...
+# Subtest: UTS-02..04 Tambah, edit, dan hapus kapal (hapus tidak mengganggu kapal lain)
+ok 2 - UTS-02..04 Tambah, edit, dan hapus kapal (hapus tidak mengganggu kapal lain)
+  ---
+  duration_ms: 46.699651
+  type: 'test'
+  ...
+# Subtest: UTS-05 Detail kapal hanya berisi perjalanan dan transaksi kapal itu sendiri
+ok 3 - UTS-05 Detail kapal hanya berisi perjalanan dan transaksi kapal itu sendiri
+  ---
+  duration_ms: 5.70228
+  type: 'test'
+  ...
+# Subtest: UTS-06..08 Tambah, edit, dan hapus perjalanan
+ok 4 - UTS-06..08 Tambah, edit, dan hapus perjalanan
+  ---
+  duration_ms: 15.004988
+  type: 'test'
+  ...
+# Subtest: UTS-09..12 Tambah pemasukan, pengeluaran, edit, dan hapus transaksi
+ok 5 - UTS-09..12 Tambah pemasukan, pengeluaran, edit, dan hapus transaksi
+  ---
+  duration_ms: 20.489817
+  type: 'test'
+  ...
+# Subtest: UTS-13 Filter kapal pada ringkasan dan daftar transaksi
+ok 6 - UTS-13 Filter kapal pada ringkasan dan daftar transaksi
+  ---
+  duration_ms: 17.198557
+  type: 'test'
+  ...
+# Subtest: UTS-14..16 Total pemasukan, pengeluaran, dan saldo sesuai hitungan manual
+ok 7 - UTS-14..16 Total pemasukan, pengeluaran, dan saldo sesuai hitungan manual
+  ---
+  duration_ms: 27.659414
+  type: 'test'
+  ...
+# Subtest: UTS-17 Validasi sisi server menolak data yang salah
+ok 8 - UTS-17 Validasi sisi server menolak data yang salah
+  ---
+  duration_ms: 41.706337
+  type: 'test'
+  ...
+# Subtest: UTS-18 Data tetap ada setelah server dimatikan dan dinyalakan ulang
+ok 9 - UTS-18 Data tetap ada setelah server dimatikan dan dinyalakan ulang
+  ---
+  duration_ms: 31.937412
+  type: 'test'
+  ...
+# Subtest: Tambahan: reset data demo, penghapusan perjalanan menjaga transaksi, dan keamanan berkas statis
+ok 10 - Tambahan: reset data demo, penghapusan perjalanan menjaga transaksi, dan keamanan berkas statis
+  ---
+  duration_ms: 10.863812
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 355.611819

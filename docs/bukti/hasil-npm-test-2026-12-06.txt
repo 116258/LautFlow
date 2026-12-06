@@ -1,0 +1,22 @@
+
+> lautflow@1.0.0 test
+> node --test --no-warnings "server/*.test.js"
+
+✔ UTS-01 Dashboard menampilkan ringkasan yang cocok dengan data transaksi (34.0435ms)
+✔ UTS-02..04 Tambah, edit, dan hapus kapal (hapus tidak mengganggu kapal lain) (23.0814ms)
+✔ UTS-05 Detail kapal hanya berisi perjalanan dan transaksi kapal itu sendiri (4.5708ms)
+✔ UTS-06..08 Tambah, edit, dan hapus perjalanan (8.5038ms)
+✔ UTS-09..12 Tambah pemasukan, pengeluaran, edit, dan hapus transaksi (9.6798ms)
+✔ UTS-13 Filter kapal pada ringkasan dan daftar transaksi (7.5783ms)
+✔ UTS-14..16 Total pemasukan, pengeluaran, dan saldo sesuai hitungan manual (11.4446ms)
+✔ UTS-17 Validasi sisi server menolak data yang salah (18.4661ms)
+✔ UTS-18 Data tetap ada setelah server dimatikan dan dinyalakan ulang (166.3197ms)
+✔ Tambahan: reset data demo, penghapusan perjalanan menjaga transaksi, dan keamanan berkas statis (10.2337ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 383.7382
